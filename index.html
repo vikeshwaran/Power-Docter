@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerDoctor - Next-Gen Smart Energy Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #00efa5;
+    --green-glow: rgba(0, 239, 165, 0.35);
+    --blue: #38bdf8;
+    --purple: #818cf8;
+    --dark: #050b14;
+    --card: rgba(16, 29, 48, 0.65);
+    --border: rgba(255, 255, 255, 0.08);
+    --muted: #94a3b8;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* AMBIENT BACKGROUND ORBS */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.25;
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: var(--green);
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: var(--blue);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -6s;
+}
+
+@keyframes drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.15); }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* SCROLL REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(5, 11, 20, 0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--green);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    background: 
+        radial-gradient(circle at 50% 40%, rgba(0, 239, 165, 0.14), transparent 60%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.hero-icon-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.hero-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 239, 165, 0.4);
+    animation: spin 15s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.hero-icon {
+    font-size: 65px;
+    filter: drop-shadow(0 0 20px var(--green-glow));
+    animation: pulseBolt 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseBolt {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px var(--green-glow)); }
+    50% { transform: scale(1.12); filter: drop-shadow(0 0 35px var(--green)); }
+}
+
+.badge {
+    color: var(--green);
+    border: 1px solid rgba(0, 239, 165, 0.4);
+    padding: 8px 20px;
+    border-radius: 30px;
+    margin: 15px 0;
+    background: rgba(0, 239, 165, 0.08);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 20px rgba(0, 239, 165, 0.15);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 84px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--green), var(--blue), var(--green));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.8;
+    margin: 22px 0 30px;
+    font-size: 17px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--green), #00c487);
+    color: #050b14;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 15px rgba(0, 239, 165, 0.25);
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(0, 239, 165, 0.45);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.secondary {
+    background: rgba(36, 52, 71, 0.8);
+    color: white;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.secondary:hover {
+    background: rgba(51, 72, 97, 0.95);
+    border-color: var(--blue);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.2);
+}
+
+.danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    box-shadow: none;
+}
+
+.danger:hover {
+    background: #ef4444;
+    color: white;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+section {
+    padding: 65px 6%;
+    scroll-margin-top: 90px;
+}
+
+.step-tag {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.section-title {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 35px;
+    max-width: 650px;
+}
+
+/* HOUSE SELECTION */
+.home-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.home-card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 38px 24px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.home-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(0, 239, 165, 0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.home-card:hover::before,
+.home-card.selected::before {
+    opacity: 1;
+}
+
+.home-card:hover,
+.home-card.selected {
+    border-color: var(--green);
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 239, 165, 0.2);
+}
+
+.home-icon {
+    font-size: 75px;
+    margin-bottom: 18px;
+    transition: transform 0.4s ease;
+    display: inline-block;
+}
+
+.home-card:hover .home-icon {
+    transform: scale(1.15) rotate(-4deg);
+}
+
+.home-card h2 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.home-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.home-card span {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#largeSetup {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--green);
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    max-width: 450px;
+    animation: fadeSlideDown 0.4s ease;
+}
+
+@keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#selectedHome {
+    color: var(--green);
+    margin-top: 25px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    transition: width 0.4s ease;
+}
+
+.stat:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 239, 165, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.stat:hover::after {
+    width: 100%;
+}
+
+.stat-icon {
+    font-size: 32px;
+    background: rgba(0, 239, 165, 0.1);
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+}
+
+.stat p {
+    color: var(--muted);
+    margin: 14px 0 6px;
+    font-size: 14px;
+}
+
+.stat h2 {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* VIRTUAL HOUSE */
+.house {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.roof {
+    height: 120px;
+    background: linear-gradient(135deg, #00efa5, #0284c7);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 18px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #050b14;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 2px solid rgba(56, 189, 248, 0.3);
+    border-radius: 0 0 22px 22px;
+    overflow: hidden;
+    background: rgba(10, 18, 32, 0.85);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.room {
+    padding: 24px;
+    border: 1px solid var(--border);
+    min-width: 0;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.room.active {
+    background: radial-gradient(ellipse at top, rgba(0, 239, 165, 0.12), transparent 80%);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.room-power {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(0, 239, 165, 0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 239, 165, 0.25);
+}
+
+.appliance {
+    background: rgba(7, 15, 28, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+    transition: all 0.3s ease;
+}
+
+.appliance:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.appliance.on {
+    border-color: var(--green);
+    box-shadow: 0 0 20px rgba(0, 239, 165, 0.15);
+    background: linear-gradient(145deg, rgba(0, 239, 165, 0.06), rgba(7, 15, 28, 0.9));
+}
+
+.device-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.device-icon {
+    font-size: 28px;
+    transition: transform 0.3s ease;
+}
+
+.appliance.on .device-icon {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px var(--green-glow));
+}
+
+.device-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.device-cost {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.device-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.device-inputs label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(5, 11, 20, 0.9);
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(0, 239, 165, 0.15);
+}
+
+.remove-btn {
+    background: transparent;
+    color: #f87171;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 12px;
+    opacity: 0.75;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.add-btn {
+    width: 100%;
+    background: rgba(0, 239, 165, 0.06);
+    border: 1px dashed rgba(0, 239, 165, 0.5);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: rgba(0, 239, 165, 0.16);
+    border-style: solid;
+}
+
+/* TOGGLE SWITCH */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #334155;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch input:checked + .slider {
+    background: var(--green);
+    box-shadow: 0 0 15px var(--green-glow);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+    background: #050b14;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+/* COMMON PANELS */
+.panel {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.result {
+    background: linear-gradient(145deg, rgba(0, 239, 165, 0.1), rgba(56, 189, 248, 0.06));
+    border: 1px solid rgba(0, 239, 165, 0.35);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 18px;
+}
+
+.result h2 {
+    color: var(--green);
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.result p {
+    line-height: 2;
+    font-size: 15px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+/* ANALYTICS */
+.bar-item {
+    margin: 22px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bar-track {
+    height: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+}
+
+/* BUDGET */
+.budget-status {
+    padding: 16px 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.safe {
+    color: #00efa5;
+    background: rgba(0, 239, 165, 0.12);
+    border: 1px solid rgba(0, 239, 165, 0.3);
+}
+
+.warning {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.over {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* ENERGY TIPS */
+.tip {
+    background: rgba(7, 15, 28, 0.75);
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    line-height: 1.8;
+    transition: transform 0.3s ease;
+}
+
+.tip:hover {
+    transform: translateX(6px);
+}
+
+.tip strong {
+    color: var(--green);
+    font-size: 16px;
+}
+
+/* SOLAR */
+.solar-section {
+    background: radial-gradient(ellipse at right, rgba(0, 239, 165, 0.12), transparent 65%);
+}
+
+.solar-icon {
+    font-size: 72px;
+    text-align: center;
+    animation: sunRotate 20s linear infinite;
+    display: block;
+    margin: 0 auto;
+}
+
+@keyframes sunRotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow: auto;
+    background: #0d192b;
+    border: 1px solid var(--green);
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 0 50px rgba(0, 239, 165, 0.25);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    color: var(--green);
+}
+
+/* NOTIFICATION */
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: linear-gradient(135deg, var(--green), #00c487);
+    color: #050b14;
+    padding: 15px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 239, 165, 0.35);
+    z-index: 2000;
+    animation: slideUpToast 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUpToast {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* FOOTER */
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: rgba(5, 11, 20, 0.9);
+    color: var(--muted);
+    line-height: 2;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 6px;
+}
+
+footer span {
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 750px) {
+    .rooms { grid-template-columns: 1fr; }
+    nav { justify-content: center; }
+    nav a { margin: 6px 8px; }
+    section { padding: 45px 5%; }
+    .section-title { font-size: 26px; }
+    .room { padding: 16px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">⚡ PowerDoctor</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#homeSetup">My Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#bill">Bill</a>
+        <a href="#solar">Solar</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero" id="home">
+    <div class="hero-icon-wrap">
+        <div class="hero-ring"></div>
+        <div class="hero-icon">⚡</div>
+    </div>
+
+    <div class="badge">SMART ENERGY MANAGEMENT SYSTEM</div>
+
+    <h1>
+        Your Home.<br>
+        <span>Your Energy.</span>
+    </h1>
+
+    <p>
+        Understand your electricity consumption, identify energy-wasting appliances,
+        reduce your electricity bill and discover solar energy savings in real time.
+    </p>
+
+    <a href="#homeSetup" class="btn">Get Started →</a>
+</header>
+
+<!-- STEP 1 : HOUSE SELECTION -->
+<section id="homeSetup" class="reveal">
+    <span class="step-tag">Configuration</span>
+    <h2 class="section-title">Step 01 — Tell Us About Your Home</h2>
+    <p class="subtitle">
+        What type of house do you live in? Select your home to get a personalized
+        electricity consumption analysis.
+    </p>
+
+    <div class="home-options">
+        <button class="home-card" id="smallCard" onclick="selectHome('small')">
+            <div class="home-icon">🏠</div>
+            <h2>Small House</h2>
+            <p>1 Hall<br>1 Kitchen</p>
+            <span>Select Small House →</span>
+        </button>
+
+        <button class="home-card" id="mediumCard" onclick="selectHome('medium')">
+            <div class="home-icon">🏡</div>
+            <h2>Medium House</h2>
+            <p>1 Hall<br>1 Kitchen<br>1 Bedroom</p>
+            <span>Select Medium House →</span>
+        </button>
+
+        <button class="home-card" id="largeCard" onclick="selectHome('large')">
+            <div class="home-icon">🏘️</div>
+            <h2>Large House</h2>
+            <p>1 Hall<br>1 Kitchen<br>2 or More Bedrooms</p>
+            <span>Select Large House →</span>
+        </button>
+    </div>
+
+    <div id="largeSetup" hidden>
+        <div class="field">
+            <label for="bedroomCount">How many bedrooms do you have?</label>
+            <input type="number" id="bedroomCount" min="2" max="20" value="2">
+        </div>
+        <button class="btn" onclick="generateHome('large')">Generate My Home →</button>
+    </div>
+
+    <h3 id="selectedHome"></h3>
+</section>
+
+<!-- MAIN CONTENT -->
+<main id="mainContent" hidden>
+
+<!-- STEP 2 : VIRTUAL HOUSE -->
+<section id="house" class="reveal">
+    <span class="step-tag">Interactive Simulator</span>
+    <h2 class="section-title">Step 02 — Customize Your Appliances</h2>
+    <p class="subtitle">
+        Enable appliances you use in your home. Enter their actual wattage, quantity and
+        daily usage hours.
+    </p>
+
+    <div class="house">
+        <div class="roof">☀ YOUR SMART HOME</div>
+        <div class="rooms" id="rooms"></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="switchAll(true)">⚡ Turn All ON</button>
+        <button class="btn secondary" onclick="switchAll(false)">Turn All OFF</button>
+        <button class="btn secondary" onclick="addCustomRoom()">+ Add Room</button>
+        <button class="btn secondary" onclick="saveHome(true)">💾 Save My Home</button>
+        <button class="btn danger" onclick="resetHome()">Reset Home</button>
+    </div>
+</section>
+
+<!-- STEP 3 : DASHBOARD -->
+<section id="dashboard" class="reveal">
+    <span class="step-tag">Live Telemetry</span>
+    <h2 class="section-title">Step 03 — Energy Dashboard</h2>
+    <p class="subtitle">Your estimated electricity consumption updates automatically.</p>
+
+    <div class="dashboard">
+        <div class="stat">
+            <div class="stat-icon">⚡</div>
+            <p>Selected Connected Load</p>
+            <h2 id="livePower">0 W</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">📊</div>
+            <p>Daily Consumption</p>
+            <h2 id="dailyUnits">0 kWh</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">📅</div>
+            <p>Monthly Consumption</p>
+            <h2 id="monthlyUnits">0 kWh</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">💰</div>
+            <p>Monthly Electricity Bill</p>
+            <h2 id="monthlyBill">₹0</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🔌</div>
+            <p>Selected Appliances</p>
+            <h2 id="activeDevices">0 / 0</h2>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🏠</div>
+            <p>Total Rooms</p>
+            <h2 id="totalRooms">0</h2>
+        </div>
+    </div>
+</section>
+
+<!-- ENERGY ANALYTICS -->
+<section id="analytics" class="reveal">
+    <span class="step-tag">Load Breakdown</span>
+    <h2 class="section-title">Energy Consumption Analytics</h2>
+    <p class="subtitle">Discover which appliances consume the most electricity.</p>
+    <div class="panel" id="energyChart"></div>
+</section>
+
+<!-- STEP 4 : BILL CALCULATOR -->
+<section id="bill" class="reveal">
+    <span class="step-tag">Tariff & Budget</span>
+    <h2 class="section-title">Step 04 — Electricity Bill Calculator</h2>
+    <p class="subtitle">Customize your electricity tariff, billing period and monthly budget.</p>
+
+    <div class="grid">
+        <div class="panel">
+            <div class="field">
+                <label for="tariff">Electricity Rate (₹ / Unit)</label>
+                <input type="number" id="tariff" value="6" min="0" step="0.1" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="days">Billing Period (Days)</label>
+                <input type="number" id="days" value="30" min="1" max="366" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="fixedCharge">Fixed Charge per Billing Period (₹)</label>
+                <input type="number" id="fixedCharge" value="0" min="0" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="budget">Monthly Electricity Budget (₹)</label>
+                <input type="number" id="budget" value="1500" min="0" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Your Estimated Electricity Bill</h3>
+            <div class="result">
+                <p id="billUnits">Consumption: 0 kWh</p>
+                <p id="billRate">Rate: ₹6 / Unit</p>
+                <p id="billFixed">Fixed Charges: ₹0</p>
+                <h2 id="billResult">₹0</h2>
+            </div>
+
+            <div id="budgetStatus" class="budget-status safe"></div>
+
+            <p class="note">
+                This calculator uses a flat electricity tariff. Actual electricity board bills
+                may include slab rates, subsidies and taxes.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- STEP 5 : SMART ADVISOR -->
+<section id="suggestions" class="reveal">
+    <span class="step-tag">AI Optimization</span>
+    <h2 class="section-title">Step 05 — Smart Energy Advisor</h2>
+    <p class="subtitle">Personalized recommendations to reduce unnecessary electricity consumption.</p>
+    <div class="panel" id="tips"></div>
+</section>
+
+<!-- STEP 6 : SOLAR CALCULATOR -->
+<section id="solar" class="solar-section reveal">
+    <span class="step-tag">Clean Energy</span>
+    <h2 class="section-title">Step 06 — Solar Energy Savings</h2>
+    <p class="subtitle">Discover how solar panels could reduce your monthly electricity expenses.</p>
+
+    <div class="grid">
+        <div class="panel">
+            <div class="field">
+                <label for="solarCapacity">Solar Panel Capacity (kW)</label>
+                <input type="number" id="solarCapacity" value="3" min="0" step="0.5" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="sunHours">Peak Sunlight Hours per Day</label>
+                <input type="number" id="sunHours" value="5" min="0" max="24" step="0.5" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="efficiency">System Performance (%)</label>
+                <input type="number" id="efficiency" value="80" min="0" max="100" oninput="calculate()">
+            </div>
+
+            <div class="field">
+                <label for="solarCost">Installation Cost (₹)</label>
+                <input type="number" id="solarCost" value="150000" min="0" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="solar-icon">☀️</div>
+            <div class="result">
+                <p id="solarGeneration">Monthly Generation: 0 kWh</p>
+                <p id="solarSaving">Monthly Savings: ₹0</p>
+                <p id="solarYearly">Annual Savings: ₹0</p>
+                <p id="payback">Payback Period: --</p>
+                <p>Estimated Monthly Bill After Solar</p>
+                <h2 id="afterSolar">₹0</h2>
+            </div>
+
+            <p class="note">
+                Estimated savings assume generated solar energy offsets household consumption.
+                Actual savings depend on sunlight, usage timing and net metering.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ADD APPLIANCE POPUP -->
+<div class="modal" id="applianceModal" hidden>
+    <div class="modal-box">
+        <h2>Add New Appliance</h2>
+        <form id="applianceForm" onsubmit="addAppliance(event)">
+            <div class="field">
+                <label for="newName">Appliance Name</label>
+                <input type="text" id="newName" placeholder="Example: Water Heater" maxlength="60" required>
+            </div>
+
+            <div class="field">
+                <label for="newWatts">Power Rating (Watts)</label>
+                <input type="number" id="newWatts" min="1" max="100000" value="100" required>
+            </div>
+
+            <div class="field">
+                <label for="newQuantity">Quantity</label>
+                <input type="number" id="newQuantity" min="1" max="100" value="1" required>
+            </div>
+
+            <div class="field">
+                <label for="newHours">Daily Usage Hours</label>
+                <input type="number" id="newHours" min="0" max="24" step="0.25" value="1" required>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="submit" class="btn" style="flex:1;">Add Appliance</button>
+                <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast" hidden></div>
+
+<!-- FOOTER -->
+<footer>
+    <h2>⚡ PowerDoctor</h2>
+    <p>Smart Energy. Sustainable Future.</p>
+    <p>Designed and Developed by <span>M. Vikeshwaran</span></p>
+    <p>Smart Energy Consumption Simulation</p>
+</footer>
+
+<script>
+/* ==========================================
+   SCROLL REVEAL OBSERVER
+========================================== */
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ==========================================
+   GLOBAL VARIABLES
+========================================== */
+let devices = [];
+let rooms = [];
+let homeType = "";
+let selectedRoom = null;
+let nextDeviceId = 1;
+let nextRoomId = 1;
+let toastTimer;
+
+const templates = {
+    hall: [
+        ["LED Light", "💡", 12, 6, 2],
+        ["Ceiling Fan", "🌀", 75, 8, 1],
+        ["Television", "📺", 100, 4, 1],
+        ["WiFi Router", "📡", 12, 24, 1]
+    ],
+    kitchen: [
+        ["LED Light", "💡", 12, 4, 1],
+        ["Refrigerator", "🧊", 150, 8, 1],
+        ["Mixer Grinder", "🥤", 500, 0.25, 1],
+        ["Induction Stove", "🍳", 1800, 1, 1],
+        ["Exhaust Fan", "🌀", 40, 2, 1]
+    ],
+    bedroom: [
+        ["LED Light", "💡", 12, 5, 1],
+        ["Ceiling Fan", "🌀", 75, 8, 1],
+        ["Air Conditioner", "❄️", 1500, 6, 1],
+        ["Laptop", "💻", 65, 4, 1],
+        ["Mobile Charger", "🔋", 20, 2, 1]
+    ]
+};
+
+/* ==========================================
+   HELPER FUNCTIONS
+========================================== */
+function get(id) {
+    return document.getElementById(id);
+}
+
+function limit(value, min, max) {
+    let number = Number(value);
+    if (!Number.isFinite(number)) number = min;
+    return Math.min(max, Math.max(min, number));
+}
+
+function readNumber(id, min = 0, max = Infinity) {
+    return limit(get(id).value, min, max);
+}
+
+function money(value) {
+    return value.toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 2
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+/* ==========================================
+   SELECT HOUSE
+========================================== */
+function selectHome(type) {
+    get("largeSetup").hidden = type !== "large";
+    if (type === "large") {
+        get("largeSetup").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+        generateHome(type);
+    }
+}
+
+/* ==========================================
+   CREATE ROOMS AND APPLIANCES
+========================================== */
+function addRoom(name, icon, type) {
+    const room = { id: nextRoomId++, name: name, icon: icon };
+    rooms.push(room);
+    const appliances = templates[type] || [];
+
+    appliances.forEach(item => {
+        devices.push({
+            id: nextDeviceId++,
+            roomId: room.id,
+            name: item[0],
+            icon: item[1],
+            watts: item[2],
+            hours: item[3],
+            quantity: item[4],
+            on: false
+        });
+    });
+}
+
+function generateHome(type) {
+    if (homeType && !confirm("Creating a new home will replace your current rooms and appliances. Continue?")) {
+        return;
+    }
+
+    devices = [];
+    rooms = [];
+    nextDeviceId = 1;
+    nextRoomId = 1;
+    homeType = type;
+
+    addRoom("Hall", "🛋️", "hall");
+    addRoom("Kitchen", "🍽️", "kitchen");
+
+    let bedrooms = 0;
+    if (type === "medium") bedrooms = 1;
+    else if (type === "large") bedrooms = Math.floor(readNumber("bedroomCount", 2, 20));
+
+    for (let i = 1; i <= bedrooms; i++) {
+        addRoom("Bedroom " + i, "🛏️", "bedroom");
+    }
+
+    get("largeSetup").hidden = true;
+    showHome();
+    renderHouse();
+    get("house").scrollIntoView({ behavior: "smooth" });
+    showToast("Your smart home is ready!");
+}
+
+function showHome() {
+    get("mainContent").hidden = false;
+    ["small", "medium", "large"].forEach(type => {
+        get(type + "Card").classList.toggle("selected", type === homeType);
+    });
+    document.querySelectorAll('#mainContent .reveal').forEach(el => observer.observe(el));
+}
+
+/* ==========================================
+   RENDER INTERACTIVE HOUSE
+========================================== */
+function renderHouse() {
+    let html = "";
+
+    rooms.forEach(room => {
+        const roomDevices = devices.filter(device => device.roomId === room.id);
+
+        html += `
+            <div class="room" id="room${room.id}">
+                <div class="room-header">
+                    <h3>${room.icon} ${escapeHTML(room.name)}</h3>
+                    <span class="room-power" id="roomPower${room.id}">0 W</span>
+                </div>
+        `;
+
+        roomDevices.forEach(device => {
+            html += `
+                <div class="appliance" id="device${device.id}">
+                    <div class="device-top">
+                        <div class="device-icon">${device.icon}</div>
+                        <div class="device-name">
+                            <strong>${escapeHTML(device.name)}</strong>
+                            <div class="device-cost" id="cost${device.id}">₹0 / month</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox"
+                                   aria-label="Toggle ${escapeHTML(device.name)}"
+                                   ${device.on ? "checked" : ""}
+                                   onchange="toggleDevice(${device.id}, this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="device-inputs">
+                        <div>
+                            <label for="watts${device.id}">Watts</label>
+                            <input type="number" id="watts${device.id}" value="${device.watts}" min="1" max="100000"
+                                   onchange="updateDevice(${device.id}, 'watts', this)">
+                        </div>
+                        <div>
+                            <label for="quantity${device.id}">Quantity</label>
+                            <input type="number" id="quantity${device.id}" value="${device.quantity}" min="1" max="100"
+                                   onchange="updateDevice(${device.id}, 'quantity', this)">
+                        </div>
+                        <div>
+                            <label for="hours${device.id}">Hours/day</label>
+                            <input type="number" id="hours${device.id}" value="${device.hours}" min="0" max="24" step="0.25"
+                                   onchange="updateDevice(${device.id}, 'hours', this)">
+                        </div>
+                    </div>
+
+                    <button class="remove-btn" onclick="removeDevice(${device.id})">✕ Remove Appliance</button>
+                </div>
+            `;
+        });
+
+        html += `
+            <button class="add-btn" onclick="openModal(${room.id})">+ Add Appliance</button>
+            </div>
+        `;
+    });
+
+    get("rooms").innerHTML = html;
+    calculate();
+}
+
+/* ==========================================
+   APPLIANCE CONTROLS
+========================================== */
+function toggleDevice(id, status) {
+    const device = devices.find(d => d.id === id);
+    if (device) {
+        device.on = status;
+        calculate();
+    }
+}
+
+function updateDevice(id, property, input) {
+    const device = devices.find(d => d.id === id);
+    if (!device) return;
+
+    if (property === "watts") device.watts = limit(input.value, 1, 100000);
+    else if (property === "quantity") device.quantity = Math.floor(limit(input.value, 1, 100));
+    else if (property === "hours") device.hours = limit(input.value, 0, 24);
+
+    input.value = device[property];
+    calculate();
+}
+
+function switchAll(status) {
+    devices.forEach(device => { device.on = status; });
+    renderHouse();
+}
+
+function removeDevice(id) {
+    devices = devices.filter(device => device.id !== id);
+    renderHouse();
+    showToast("Appliance removed");
+}
+
+/* ==========================================
+   ADD CUSTOM APPLIANCE
+========================================== */
+function openModal(roomId) {
+    selectedRoom = roomId;
+    get("applianceForm").reset();
+    get("applianceModal").hidden = false;
+    get("newName").focus();
+}
+
+function closeModal() {
+    get("applianceModal").hidden = true;
+}
+
+function addAppliance(event) {
+    event.preventDefault();
+    const name = get("newName").value.trim();
+    if (!name) {
+        alert("Please enter an appliance name.");
+        return;
+    }
+
+    devices.push({
+        id: nextDeviceId++,
+        roomId: selectedRoom,
+        name: name,
+        icon: "🔌",
+        watts: readNumber("newWatts", 1, 100000),
+        quantity: Math.floor(readNumber("newQuantity", 1, 100)),
+        hours: readNumber("newHours", 0, 24),
+        on: true
+    });
+
+    closeModal();
+    renderHouse();
+    showToast("New appliance added!");
+}
+
+/* ==========================================
+   ADD CUSTOM ROOM
+========================================== */
+function addCustomRoom() {
+    const name = prompt("Enter room name: Bathroom, Balcony, Utility Room, etc.");
+    if (!name || !name.trim()) return;
+    addRoom(name.trim().slice(0, 60), "🏠", "custom");
+    renderHouse();
+    showToast("New room added!");
+}
+
+/* ==========================================
+   ENERGY CALCULATION
+========================================== */
+function deviceEnergy(device) {
+    if (!device.on) return 0;
+    return (device.watts * device.quantity * device.hours) / 1000;
+}
+
+function calculate() {
+    if (!homeType) return;
+
+    const tariff = readNumber("tariff");
+    const days = readNumber("days", 1, 366);
+    const fixedCharge = readNumber("fixedCharge");
+    const budget = readNumber("budget");
+
+    let totalPower = 0;
+    let dailyEnergy = 0;
+    let activeCount = 0;
+    let totalCount = 0;
+
+    devices.forEach(device => {
+        totalCount += device.quantity;
+        if (device.on) {
+            totalPower += device.watts * device.quantity;
+            dailyEnergy += deviceEnergy(device);
+            activeCount += device.quantity;
+        }
+
+        const card = get("device" + device.id);
+        if (card) card.classList.toggle("on", device.on);
+
+        const cost = deviceEnergy(device) * 30 * tariff;
+        get("cost" + device.id).textContent = money(cost) + " / month";
+    });
+
+    const monthlyEnergy = dailyEnergy * 30;
+    const billingEnergy = dailyEnergy * days;
+    const monthlyFixed = fixedCharge * 30 / days;
+    const monthlyBill = monthlyEnergy * tariff + monthlyFixed;
+    const billingAmount = billingEnergy * tariff + fixedCharge;
+
+    get("livePower").textContent = totalPower.toLocaleString("en-IN") + " W";
+    get("dailyUnits").textContent = dailyEnergy.toFixed(2) + " kWh";
+    get("monthlyUnits").textContent = monthlyEnergy.toFixed(2) + " kWh";
+    get("monthlyBill").textContent = money(monthlyBill);
+    get("activeDevices").textContent = activeCount + " / " + totalCount;
+    get("totalRooms").textContent = rooms.length;
+
+    get("selectedHome").textContent =
+        "✓ " + homeType.toUpperCase() + " HOUSE | " +
+        rooms.length + " Rooms | " + totalCount + " Appliances";
+
+    rooms.forEach(room => {
+        const active = devices.filter(d => d.roomId === room.id && d.on);
+        const power = active.reduce((sum, d) => sum + d.watts * d.quantity, 0);
+        get("roomPower" + room.id).textContent = power.toLocaleString("en-IN") + " W";
+        get("room" + room.id).classList.toggle("active", active.length > 0);
+    });
+
+    get("billUnits").textContent = "Consumption: " + billingEnergy.toFixed(2) + " kWh";
+    get("billRate").textContent = "Rate: " + money(tariff) + " / Unit";
+    get("billFixed").textContent = "Fixed Charges: " + money(fixedCharge);
+    get("billResult").textContent = money(billingAmount);
+
+    updateBudget(monthlyBill, budget);
+    updateChart(monthlyEnergy);
+    updateTips(monthlyEnergy, tariff);
+    calculateSolar(monthlyEnergy, tariff, monthlyFixed);
+    saveHome(false);
+}
+
+/* ==========================================
+   MONTHLY BUDGET ALERT
+========================================== */
+function updateBudget(bill, budget) {
+    const status = get("budgetStatus");
+    if (budget === 0) {
+        status.className = "budget-status safe";
+        status.textContent = "Set a monthly budget to receive alerts.";
+    } else if (bill > budget) {
+        status.className = "budget-status over";
+        status.textContent = "⚠ Budget Exceeded! Your estimated bill is " + money(bill - budget) + " above your monthly budget.";
+    } else if (bill >= budget * 0.8) {
+        status.className = "budget-status warning";
+        status.textContent = "⚠ You are approaching your monthly budget.";
+    } else {
+        status.className = "budget-status safe";
+        status.textContent = "✓ Within Budget. Remaining budget: " + money(budget - bill);
+    }
+}
+
+/* ==========================================
+   ENERGY ANALYTICS CHART
+========================================== */
+function updateChart(totalEnergy) {
+    let html = "";
+    const sorted = [...devices]
+        .filter(d => d.on && deviceEnergy(d) > 0)
+        .sort((a, b) => deviceEnergy(b) - deviceEnergy(a));
+
+    if (sorted.length === 0) {
+        get("energyChart").innerHTML = "<p style='color:var(--muted)'>Enable appliances in Step 02 to view live energy analytics.</p>";
+        return;
+    }
+
+    sorted.forEach(device => {
+        const energy = deviceEnergy(device) * 30;
+        const percentage = totalEnergy > 0 ? (energy / totalEnergy) * 100 : 0;
+        const room = rooms.find(r => r.id === device.roomId);
+
+        html += `
+            <div class="bar-item">
+                <div class="bar-label">
+                    <span>${device.icon} ${escapeHTML(device.name)} — <span style="color:var(--muted)">${escapeHTML(room.name)}</span></span>
+                    <span style="color:var(--green)">${energy.toFixed(2)} kWh (${percentage.toFixed(1)}%)</span>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width:${percentage}%"></div>
+                </div>
+            </div>
+        `;
+    });
+
+    get("energyChart").innerHTML = html;
+}
+
+/* ==========================================
+   SMART ENERGY ADVISOR
+========================================== */
+function updateTips(monthlyEnergy, tariff) {
+    let html = "";
+    const active = devices.filter(d => d.on && deviceEnergy(d) > 0);
+
+    if (active.length > 0) {
+        const highest = active.reduce((a, b) => deviceEnergy(a) > deviceEnergy(b) ? a : b);
+        const room = rooms.find(r => r.id === highest.roomId);
+        const cost = deviceEnergy(highest) * 30 * tariff;
+
+        html += `
+            <div class="tip">
+                <strong>📊 Highest Energy Consumer</strong><br>
+                ${escapeHTML(highest.name)} in ${escapeHTML(room.name)} consumes approximately
+                ${(deviceEnergy(highest) * 30).toFixed(2)} units per month. Estimated monthly energy cost: ${money(cost)}.
+            </div>
+        `;
+    }
+
+    active.forEach(device => {
+        const name = device.name.toLowerCase();
+        if (name.includes("air conditioner")) {
+            const reducedHours = Math.min(1, device.hours);
+            const savings = device.watts * device.quantity * reducedHours * 30 / 1000 * tariff;
+            html += `
+                <div class="tip">
+                    <strong>❄️ Air Conditioner Savings</strong><br>
+                    Reducing daily AC usage by ${reducedHours} hour(s) could save approximately ${money(savings)}
+                    per month. Consider a comfortable setting around 24–26°C.
+                </div>
+            `;
+        }
+
+        if (name.includes("ceiling fan") && device.watts > 35) {
+            const savings = (device.watts - 35) * device.quantity * device.hours * 30 / 1000 * tariff;
+            html += `
+                <div class="tip">
+                    <strong>🌀 Upgrade to BLDC Fan</strong><br>
+                    Replacing this fan group with 35 W BLDC fans could reduce monthly energy costs by
+                    approximately ${money(savings)}.
+                </div>
+            `;
+        }
+    });
+
+    if (monthlyEnergy > 300) {
+        html += `
+            <div class="tip">
+                <strong>⚠ High Energy Consumption</strong><br>
+                Your estimated monthly consumption exceeds 300 units. Review high-power appliances and unnecessary usage.
+            </div>
+        `;
+    }
+
+    html += `
+        <div class="tip">
+            <strong>💡 General Energy Saving</strong><br>
+            Use energy-efficient LED lights, switch off unused appliances and check appliance BEE star ratings.
+        </div>
+        <div class="tip">
+            <strong>☀️ Consider Solar Energy</strong><br>
+            Explore the solar calculator below to estimate possible rooftop solar savings.
+        </div>
+    `;
+
+    get("tips").innerHTML = html;
+}
+
+/* ==========================================
+   SOLAR SAVINGS CALCULATOR
+========================================== */
+function calculateSolar(monthlyEnergy, tariff, fixedCharge) {
+    const capacity = readNumber("solarCapacity");
+    const sunlight = readNumber("sunHours", 0, 24);
+    const efficiency = readNumber("efficiency", 0, 100) / 100;
+    const cost = readNumber("solarCost");
+
+    const generation = capacity * sunlight * efficiency * 30;
+    const usableEnergy = Math.min(generation, monthlyEnergy);
+    const monthlySavings = usableEnergy * tariff;
+    const annualSavings = monthlySavings * 12;
+    const newBill = Math.max(0, monthlyEnergy - usableEnergy) * tariff + fixedCharge;
+
+    const payback = annualSavings > 0 ? (cost / annualSavings).toFixed(1) + " years" : "Not available";
+
+    get("solarGeneration").textContent = "Monthly Generation: " + generation.toFixed(2) + " kWh";
+    get("solarSaving").textContent = "Monthly Savings: " + money(monthlySavings);
+    get("solarYearly").textContent = "Annual Savings: " + money(annualSavings);
+    get("payback").textContent = "Simple Payback Period: " + payback;
+    get("afterSolar").textContent = money(newBill);
+}
+
+/* ==========================================
+   SAVE & LOAD HOME
+========================================== */
+const settingIds = ["tariff", "days", "fixedCharge", "budget", "solarCapacity", "sunHours", "efficiency", "solarCost"];
+
+function saveHome(notify = false) {
+    if (!homeType) return;
+    const settings = {};
+    settingIds.forEach(id => { settings[id] = get(id).value; });
+
+    const data = { homeType, rooms, devices, nextDeviceId, nextRoomId, settings };
+    try {
+        localStorage.setItem("powerDoctorHomeV2", JSON.stringify(data));
+        if (notify) showToast("Home saved successfully!");
+    } catch (error) {
+        if (notify) showToast("Unable to save in this browser.");
+    }
+}
+
+function loadHome() {
+    try {
+        const saved = localStorage.getItem("powerDoctorHomeV2");
+        if (!saved) return;
+        const data = JSON.parse(saved);
+
+        if (!["small", "medium", "large"].includes(data.homeType) || !Array.isArray(data.rooms) || !Array.isArray(data.devices)) {
+            return;
+        }
+
+        homeType = data.homeType;
+        rooms = data.rooms;
+        devices = data.devices;
+        nextDeviceId = data.nextDeviceId;
+        nextRoomId = data.nextRoomId;
+
+        settingIds.forEach(id => {
+            if (data.settings && data.settings[id] !== undefined) {
+                get(id).value = data.settings[id];
+            }
+        });
+
+        showHome();
+        renderHouse();
+    } catch (error) {
+        console.log("Unable to load saved home.");
+    }
+}
+
+function resetHome() {
+    if (!confirm("Do you want to delete your saved home and start again?")) return;
+    try { localStorage.removeItem("powerDoctorHomeV2"); } catch (error) {}
+
+    homeType = "";
+    rooms = [];
+    devices = [];
+    nextDeviceId = 1;
+    nextRoomId = 1;
+
+    get("mainContent").hidden = true;
+    get("largeSetup").hidden = true;
+    get("selectedHome").textContent = "";
+    get("rooms").innerHTML = "";
+
+    ["small", "medium", "large"].forEach(type => get(type + "Card").classList.remove("selected"));
+    get("homeSetup").scrollIntoView({ behavior: "smooth" });
+}
+
+function showToast(message) {
+    clearTimeout(toastTimer);
+    get("toast").textContent = message;
+    get("toast").hidden = false;
+    toastTimer = setTimeout(() => { get("toast").hidden = true; }, 2500);
+}
+
+loadHome();
+</script>
+</body>
+</html>
